@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#54A0FF"/>
+      <stop offset="100%" stop-color="#2E86DE"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Toy box body -->
+  <rect x="96" y="210" width="320" height="206" rx="36" fill="url(#box)" stroke="#FFFFFF" stroke-width="14"/>
+  <!-- Popping rainbow tissue / toys -->
+  <path d="M180 210 C150 110, 230 70, 265 130 C295 75, 365 110, 330 210 Z" fill="#FFFFFF" stroke="#FF6B81" stroke-width="10"/>
+  <circle cx="170" cy="145" r="24" fill="#FF6B81"/>
+  <circle cx="345" cy="135" r="28" fill="#1DD1A1"/>
+  <polygon points="256,74 268,104 300,106 275,126 284,158 256,140 228,158 237,126 212,106 244,104" fill="#FFF200"/>
+  <!-- Cute face on box -->
+  <circle cx="206" cy="300" r="16" fill="#FFFFFF"/>
+  <circle cx="306" cy="300" r="16" fill="#FFFFFF"/>
+  <circle cx="206" cy="300" r="8" fill="#222F3E"/>
+  <circle cx="306" cy="300" r="8" fill="#222F3E"/>
+  <path d="M232 332 Q256 356 280 332" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="172" cy="322" r="14" fill="#FF9FF3" opacity="0.7"/>
+  <circle cx="340" cy="322" r="14" fill="#FF9FF3" opacity="0.7"/>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "name": "おやこプレイボックス - 3〜4さいミニゲーム",
+  "short_name": "プレイボックス",
+  "description": "3〜4歳児が直感的に遊べるフルスクリーンPWAミニゲーム集",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#FFF9EB",
+  "theme_color": "#FF9F43",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

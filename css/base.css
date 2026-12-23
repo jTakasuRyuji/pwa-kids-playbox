@@ -1,0 +1,205 @@
+/* =========================================================
+   base.css - 誤操作防止・セーフゾーン・共通アニメーション基盤
+   ========================================================= */
+
+:root {
+  /* 四隅ホットスポット（56x56、端から14pxオフセット）を回避する安全マージン */
+  --hotspot-size: 56px;
+  --hotspot-offset: 14px;
+  --safe-top: calc(var(--hotspot-offset) + var(--hotspot-size) + 10px + env(safe-area-inset-top, 0px));
+  --safe-bottom: calc(var(--hotspot-offset) + var(--hotspot-size) + 10px + env(safe-area-inset-bottom, 0px));
+  --safe-left: calc(16px + env(safe-area-inset-left, 0px));
+  --safe-right: calc(16px + env(safe-area-inset-right, 0px));
+
+  /* パレット（3〜4歳児向け 明るくやさしいおもちゃ箱カラー） */
+  --bg-cream: #FFF9EB;
+  --ink-dark: #2D3436;
+  --ink-soft: #57606F;
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --font-rounded: "Hiragino Maru Gothic ProN", "BIZ UDGothic", "Rounded Mplus 1c", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+  color: var(--ink-dark);
+  font-family: var(--font-rounded);
+  touch-action: none;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+}
+
+/* アプリルート */
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ビュー切り替え */
+.view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.97);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.view.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  z-index: 10;
+}
+
+/* ゲーム画面の共通セーフゾーンラッパー */
+.game-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 共通フィードバック用アニメーション（iOS等 振動非対応端末での代替手触り） */
+@keyframes feedback-shake-light {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-3px, 1px, 0); }
+  75% { transform: translate3d(3px, -1px, 0); }
+}
+
+@keyframes feedback-shake-strong {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  20% { transform: translate3d(-7px, 4px, 0) rotate(-0.8deg); }
+  40% { transform: translate3d(7px, -4px, 0) rotate(0.8deg); }
+  60% { transform: translate3d(-5px, -3px, 0) rotate(-0.5deg); }
+  80% { transform: translate3d(5px, 3px, 0) rotate(0.5deg); }
+}
+
+@keyframes feedback-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.09); }
+  75% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.fx-shake-light {
+  animation: feedback-shake-light 0.16s ease-out;
+}
+
+.fx-shake-strong {
+  animation: feedback-shake-strong 0.28s ease-out;
+}
+
+.fx-pop {
+  animation: feedback-pop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =========================================================
+   おやすみ画面（静止＋穏やかな夜空アニメーション）
+   ========================================================= */
+.sleep-view {
+  background: radial-gradient(circle at 50% 28%, #2C3E6B 0%, #16203B 58%, #0C1224 100%);
+  color: #FFF9EB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  text-align: center;
+}
+
+.sleep-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sleep-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #FFF6C2;
+  animation: star-twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.sleep-moon-wrap {
+  width: 180px;
+  height: 180px;
+  margin-bottom: 24px;
+  animation: moon-float 4.5s ease-in-out infinite;
+}
+
+@keyframes moon-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+.sleep-title {
+  font-size: clamp(28px, 7vw, 40px);
+  font-weight: 800;
+  margin: 0 0 12px;
+  letter-spacing: 0.06em;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.sleep-sub {
+  font-size: 16px;
+  color: rgba(255, 249, 235, 0.72);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 紙吹雪パーティクル（共通） */
+.confetti-piece {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 50;
+  animation: confetti-fall 1.15s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 180px), 0) rotate(var(--rot, 360deg)) scale(0.6);
+  }
+}
