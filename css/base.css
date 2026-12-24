@@ -3,13 +3,13 @@
    ========================================================= */
 
 :root {
-  /* 四隅ホットスポット（56x56、端から14pxオフセット）を回避する安全マージン */
-  --hotspot-size: 56px;
-  --hotspot-offset: 14px;
-  --safe-top: calc(var(--hotspot-offset) + var(--hotspot-size) + 10px + env(safe-area-inset-top, 0px));
-  --safe-bottom: calc(var(--hotspot-offset) + var(--hotspot-size) + 10px + env(safe-area-inset-bottom, 0px));
-  --safe-left: calc(16px + env(safe-area-inset-left, 0px));
-  --safe-right: calc(16px + env(safe-area-inset-right, 0px));
+  /* 上部ナビ（右上戻る/設定ボタン）と干渉しない安全マージン */
+  --hotspot-size: 48px;
+  --hotspot-offset: 12px;
+  --safe-top: calc(var(--hotspot-offset) + var(--hotspot-size) + 8px + env(safe-area-inset-top, 0px));
+  --safe-bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  --safe-left: calc(14px + env(safe-area-inset-left, 0px));
+  --safe-right: calc(14px + env(safe-area-inset-right, 0px));
 
   /* パレット（3〜4歳児向け 明るくやさしいおもちゃ箱カラー） */
   --bg-cream: #FFF9EB;

@@ -64,30 +64,25 @@
       <p class="sleep-sub">きょうは おしまい。<br>ゆっくり おやすみしようね。</p>
     </section>
 
-    <!-- 4. チャイルドロック層（全画面共通・四隅56x56セーフゾーン） -->
-    <div class="lock-layer" aria-hidden="false">
-      <div class="lock-hotspot lock-hotspot--tl" data-corner="tl"></div>
-      <div class="lock-hotspot lock-hotspot--tr" data-corner="tr"></div>
-      <div class="lock-hotspot lock-hotspot--bl" data-corner="bl"></div>
-      <div class="lock-hotspot lock-hotspot--br" data-corner="br"></div>
-
-      <div id="lock-progress" class="lock-progress-wrap" role="status" aria-live="polite">
-        <svg class="lock-ring" viewBox="0 0 44 44">
-          <circle class="lock-ring-bg" cx="22" cy="22" r="18"></circle>
-          <circle id="lock-ring-fg" class="lock-ring-fg" cx="22" cy="22" r="18"></circle>
-        </svg>
-        <span id="lock-progress-label" class="lock-progress-text">おとなメニュー</span>
-      </div>
+    <!-- 4. 右上ナビゲーション（ゲーム中：もどる / メニュー中：せってい） -->
+    <div class="top-nav-layer">
+      <button id="top-btn-back" type="button" class="top-nav-btn top-nav-btn--back is-hidden" aria-label="メニューへもどる">
+        <span>←</span>
+        <span>もどる</span>
+      </button>
+      <button id="top-btn-settings" type="button" class="top-nav-btn top-nav-btn--settings" aria-label="せってい">
+        <span>⚙️</span>
+      </button>
     </div>
 
-    <!-- 5. 大人用解除モーダル（安全設定＋タイマー付き） -->
+    <!-- 5. 大人用設定モーダル（マナー設定・タイマー・おやすみ画面） -->
     <div id="sleep-warning-toast" class="sleep-warning-toast" role="status" aria-live="polite">
       🌙 もうすぐ おしまいだよ〜
     </div>
 
     <div id="lock-modal-backdrop" class="lock-modal-backdrop" aria-hidden="true">
       <div class="lock-modal" role="dialog" aria-modal="true" aria-labelledby="lock-modal-title">
-        <h2 id="lock-modal-title" class="lock-modal-title">おとなメニュー</h2>
+        <h2 id="lock-modal-title" class="lock-modal-title">せってい・おやすみ</h2>
         <p class="lock-modal-sub">あんぜん設定・操作を選んでください</p>
 
         <div class="lock-settings-box">
@@ -107,10 +102,10 @@
         <div class="lock-modal-actions">
           <button id="lock-btn-menu" type="button" class="lock-btn lock-btn--menu">メニューへもどる</button>
           <button id="lock-btn-sleep" type="button" class="lock-btn lock-btn--sleep">おわる（おやすみ画面）</button>
-          <button id="lock-btn-resume" type="button" class="lock-btn lock-btn--resume">ゲームをつづける</button>
+          <button id="lock-btn-resume" type="button" class="lock-btn lock-btn--resume">とじる</button>
         </div>
 
-        <p class="lock-version">pwa-kids-playbox v0.1</p>
+        <p class="lock-version">pwa-kids-playbox v0.1.1</p>
       </div>
     </div>
   </div>

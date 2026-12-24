@@ -125,6 +125,7 @@ const GAMES = [
 
 let currentView = 'menu';
 let activeUnmount = null;
+let navController = null;
 
 const views = {
   menu: document.getElementById('view-menu'),
@@ -142,6 +143,7 @@ function switchView(nextView) {
     el.classList.toggle('is-active', key === nextView);
     el.setAttribute('aria-hidden', key === nextView ? 'false' : 'true');
   });
+  navController?.onViewChange(nextView);
 }
 
 function unmountActiveGame() {
@@ -233,7 +235,7 @@ window.addEventListener('contextmenu', (e) => e.preventDefault());
 
 renderMenu();
 populateSleepStars();
-initChildLock({
+navController = initChildLock({
   getCurrentView: () => currentView,
   onGoMenu: goMenu,
   onGoSleep: goSleep

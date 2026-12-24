@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pwa-kids-playbox-v0.1';
+const CACHE_NAME = 'pwa-kids-playbox-v0.1.1';
 
 const ASSETS_TO_CACHE = [
   './',

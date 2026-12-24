@@ -1,123 +1,57 @@
 /* =========================================================
-   lock.css - 四隅ホットスポット・5秒プログレスゲージ・解除モーダル
+   lock.css - 右上の戻る/おとなメニューボタン＆設定モーダル
    ========================================================= */
 
-.lock-layer {
+.top-nav-layer {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
+  top: calc(var(--hotspot-offset) + env(safe-area-inset-top, 0px));
+  right: calc(var(--hotspot-offset) + env(safe-area-inset-right, 0px));
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* 四隅の透明タッチ判定エリア（56px × 56px、端末端から14px内側オフセット） */
-.lock-hotspot {
-  position: fixed;
-  width: var(--hotspot-size);
+.top-nav-btn {
   height: var(--hotspot-size);
-  border-radius: 16px;
-  pointer-events: auto;
-  touch-action: none;
-  z-index: 110;
-  /* 子どもには見えないが、大人にはうっすら隅の目印が分かる極薄ドット */
-  display: flex;
+  min-width: var(--hotspot-size);
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 3px solid #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16), 0 8px 18px rgba(0, 0, 0, 0.14);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
 }
 
-.lock-hotspot::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(45, 52, 54, 0.14);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+.top-nav-btn:active {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
 }
 
-.lock-hotspot.is-touched {
-  background: rgba(255, 159, 67, 0.22);
-}
-
-.lock-hotspot.is-touched::after {
-  transform: scale(2.2);
-  background: rgba(255, 159, 67, 0.85);
-}
-
-.lock-hotspot--tl {
-  top: calc(var(--hotspot-offset) + env(safe-area-inset-top, 0px));
-  left: calc(var(--hotspot-offset) + env(safe-area-inset-left, 0px));
-}
-
-.lock-hotspot--tr {
-  top: calc(var(--hotspot-offset) + env(safe-area-inset-top, 0px));
-  right: calc(var(--hotspot-offset) + env(safe-area-inset-right, 0px));
-}
-
-.lock-hotspot--bl {
-  bottom: calc(var(--hotspot-offset) + env(safe-area-inset-bottom, 0px));
-  left: calc(var(--hotspot-offset) + env(safe-area-inset-left, 0px));
-}
-
-.lock-hotspot--br {
-  bottom: calc(var(--hotspot-offset) + env(safe-area-inset-bottom, 0px));
-  right: calc(var(--hotspot-offset) + env(safe-area-inset-right, 0px));
-}
-
-/* 5秒長押し中の円形プログレスゲージ（控えめに上部中央へ表示） */
-.lock-progress-wrap {
-  position: fixed;
-  top: calc(var(--hotspot-offset) + 64px + env(safe-area-inset-top, 0px));
-  left: 50%;
-  transform: translateX(-50%) scale(0.85);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 120;
-  background: rgba(30, 39, 46, 0.84);
-  backdrop-filter: blur(8px);
+.top-nav-btn--back {
+  background: linear-gradient(135deg, #FF9F43, #FF6B6B);
   color: #FFFFFF;
-  padding: 12px 18px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
-  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-.lock-progress-wrap.is-visible {
-  opacity: 1;
-  transform: translateX(-50%) scale(1);
+.top-nav-btn--settings {
+  background: rgba(255, 255, 255, 0.92);
+  color: #57606F;
+  padding: 0 14px;
+  font-size: 15px;
 }
 
-.lock-ring {
-  width: 44px;
-  height: 44px;
-  transform: rotate(-90deg);
+.top-nav-btn.is-hidden {
+  display: none;
 }
 
-.lock-ring-bg {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.22);
-  stroke-width: 5;
-}
-
-.lock-ring-fg {
-  fill: none;
-  stroke: #FFD32A;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-dasharray: 113.1;
-  stroke-dashoffset: 113.1;
-}
-
-.lock-progress-text {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-/* 大人用解除モーダル */
+/* 大人用設定モーダル */
 .lock-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -162,7 +96,7 @@
 }
 
 .lock-modal-sub {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   font-size: 13px;
   color: var(--ink-soft);
 }
@@ -272,7 +206,7 @@
 /* おやすみタイマー30秒前の優しい予告トースト */
 .sleep-warning-toast {
   position: fixed;
-  top: calc(var(--hotspot-offset) + 64px + env(safe-area-inset-top, 0px));
+  top: calc(var(--hotspot-offset) + 56px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(-16px);
   background: rgba(44, 62, 107, 0.92);
