@@ -1,0 +1,9 @@
+{
+  "install": "set -euo pipefail; python3 --version; node --version; find js sw.js -type f -name '*.js' -print0 | xargs -0 -n1 node --check",
+  "terminals": [
+    {
+      "name": "dev-server",
+      "command": "python3 -m http.server 8080"
+    }
+  ]
+}
