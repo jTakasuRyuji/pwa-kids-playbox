@@ -156,7 +156,19 @@ function unmountActiveGame() {
   }
 }
 
+function tryEnterFullscreen() {
+  try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) {
+      el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+    }
+  } catch (_) {
+    // 非対応環境（iOS Safari等）では無視
+  }
+}
+
 function startGame(gameDef) {
+  tryEnterFullscreen();
   unmountActiveGame();
   switchView('game');
   activeUnmount = gameDef.mount(gameContainer);

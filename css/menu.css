@@ -186,7 +186,7 @@
 }
 
 .card-emoji-art {
-  font-size: clamp(44px, 12vw, 58px);
+  font-size: clamp(48px, min(14vw, 9vh), 76px);
   line-height: 1;
   animation: card-emoji-float 2.2s ease-in-out infinite;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
@@ -200,10 +200,10 @@
 /* 左側イラストアニメーション枠 */
 .card-art {
   position: relative;
-  flex: 0 0 clamp(84px, 23vw, 116px);
-  height: clamp(84px, 23vw, 116px);
+  flex: 0 0 clamp(92px, min(25vw, 16vh), 140px);
+  height: clamp(92px, min(25vw, 16vh), 140px);
   background: rgba(255, 255, 255, 0.28);
-  border-radius: 22px;
+  border-radius: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -225,7 +225,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .card-badge {
@@ -234,16 +234,16 @@
   align-self: flex-start;
   gap: 5px;
   background: rgba(255, 255, 255, 0.28);
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: clamp(12px, 1.6vh, 15px);
   font-weight: 800;
   letter-spacing: 0.04em;
 }
 
 .card-title {
   margin: 0;
-  font-size: clamp(20px, 5.4vw, 28px);
+  font-size: clamp(22px, min(6vw, 3.4vh), 32px);
   font-weight: 900;
   line-height: 1.22;
   text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
@@ -252,8 +252,8 @@
 .card-play-pill {
   position: relative;
   z-index: 1;
-  flex: 0 0 46px;
-  height: 46px;
+  flex: 0 0 clamp(48px, 7vh, 62px);
+  height: clamp(48px, 7vh, 62px);
   border-radius: 50%;
   background: #FFFFFF;
   color: var(--card-shadow, #2E86DE);
@@ -320,4 +320,132 @@
   0%, 100% { transform: scale(1); opacity: 1; }
   45% { transform: scale(1.12); opacity: 0.85; }
   55% { transform: scale(0.88); opacity: 0.65; }
+}
+
+/* =========================================================
+   レスポンシブ対応（小型スマホ / 横向きスマホ / タブレット）
+   ========================================================= */
+
+/* 小型スマホ（iPhone SE 等、幅 390px 以下または高さ 700px 以下） */
+@media (max-width: 390px), (max-height: 700px) and (orientation: portrait) {
+  .menu-brand {
+    padding: 6px 12px;
+    gap: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .menu-version {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .menu-reel {
+    gap: 10px;
+  }
+
+  .game-card {
+    flex: 0 0 calc((100% - 20px) / 3);
+    padding: 10px 14px;
+    gap: 12px;
+    border-radius: 22px;
+  }
+
+  .card-art {
+    flex: 0 0 clamp(68px, 19vw, 92px);
+    height: clamp(68px, 19vw, 92px);
+    border-radius: 18px;
+  }
+
+  .card-emoji-art {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .card-title {
+    font-size: clamp(17px, 4.8vw, 23px);
+  }
+
+  .card-play-pill {
+    flex: 0 0 38px;
+    height: 38px;
+  }
+}
+
+/* 横向きスマホ（高さ 520px 以下）: 2列×2行グリッドで潰れを防止 */
+@media (max-height: 520px) and (orientation: landscape) {
+  .menu-brand {
+    padding: 5px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .menu-reel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: calc((100% - 12px) / 2);
+    gap: 12px;
+  }
+
+  .game-card {
+    flex: none;
+    height: 100%;
+    padding: 10px 14px;
+    gap: 12px;
+    border-radius: 22px;
+  }
+
+  .card-art {
+    flex: 0 0 clamp(64px, 14vh, 88px);
+    height: clamp(64px, 14vh, 88px);
+    border-radius: 16px;
+  }
+
+  .card-emoji-art {
+    font-size: clamp(34px, 9vh, 46px);
+  }
+
+  .card-title {
+    font-size: clamp(16px, 3.8vh, 21px);
+  }
+
+  .card-play-pill {
+    flex: 0 0 36px;
+    height: 36px;
+  }
+
+  .menu-swipe-hint {
+    display: none;
+  }
+}
+
+/* タブレット・大画面（幅 768px 以上）: 2列グリッド＋中央寄せ */
+@media (min-width: 768px) and (min-height: 521px) {
+  .menu-reel {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: calc((100% - 32px) / 3);
+    gap: 16px;
+  }
+
+  .game-card {
+    flex: none;
+    height: 100%;
+    padding: 16px 20px;
+    gap: 16px;
+  }
+
+  .card-art {
+    flex: 0 0 96px;
+    height: 96px;
+  }
+
+  .card-emoji-art {
+    font-size: 50px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
 }

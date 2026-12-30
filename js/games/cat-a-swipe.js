@@ -27,7 +27,7 @@ function injectStyles() {
     }
     /* #3 エレベーター */
     .elv-frame {
-      position: relative; width: min(290px, 84%); height: min(360px, 66%);
+      position: relative; width: min(500px, 90%); height: min(640px, 72%);
       background: #2D3436; border-radius: 24px; border: 6px solid #FFFFFF;
       overflow: hidden; box-shadow: 0 14px 28px rgba(0,0,0,0.2);
     }
@@ -89,7 +89,7 @@ function injectStyles() {
 
     /* #5 カーテン */
     .curtain-window {
-      position: relative; width: min(310px, 88%); height: min(380px, 72%);
+      position: relative; width: min(520px, 92%); height: min(680px, 74%);
       border-radius: 26px; border: 8px solid #FFF9EB; overflow: hidden;
       box-shadow: 0 14px 28px rgba(0,0,0,0.18);
     }
@@ -110,7 +110,7 @@ function injectStyles() {
 
     /* #6 ガチャガチャ */
     .gacha-machine {
-      position: relative; width: 240px; height: 320px;
+      position: relative; width: min(340px, 86%); height: min(440px, 68%);
       display: flex; flex-direction: column; align-items: center;
     }
     .gacha-dome {

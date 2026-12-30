@@ -88,6 +88,14 @@ body {
   overflow: hidden;
 }
 
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --hotspot-size: 42px;
+    --hotspot-offset: 8px;
+    --safe-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* 共通フィードバック用アニメーション（iOS等 振動非対応端末での代替手触り） */
 @keyframes feedback-shake-light {
   0%, 100% { transform: translate3d(0, 0, 0); }
