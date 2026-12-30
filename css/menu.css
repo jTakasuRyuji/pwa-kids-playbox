@@ -186,7 +186,7 @@
 }
 
 .card-emoji-art {
-  font-size: clamp(44px, 12vw, 58px);
+  font-size: clamp(48px, min(14vw, 9vh), 76px);
   line-height: 1;
   animation: card-emoji-float 2.2s ease-in-out infinite;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
@@ -200,10 +200,10 @@
 /* 左側イラストアニメーション枠 */
 .card-art {
   position: relative;
-  flex: 0 0 clamp(84px, 23vw, 116px);
-  height: clamp(84px, 23vw, 116px);
+  flex: 0 0 clamp(92px, min(25vw, 16vh), 140px);
+  height: clamp(92px, min(25vw, 16vh), 140px);
   background: rgba(255, 255, 255, 0.28);
-  border-radius: 22px;
+  border-radius: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -225,7 +225,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .card-badge {
@@ -234,16 +234,16 @@
   align-self: flex-start;
   gap: 5px;
   background: rgba(255, 255, 255, 0.28);
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: clamp(12px, 1.6vh, 15px);
   font-weight: 800;
   letter-spacing: 0.04em;
 }
 
 .card-title {
   margin: 0;
-  font-size: clamp(20px, 5.4vw, 28px);
+  font-size: clamp(22px, min(6vw, 3.4vh), 32px);
   font-weight: 900;
   line-height: 1.22;
   text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
@@ -252,8 +252,8 @@
 .card-play-pill {
   position: relative;
   z-index: 1;
-  flex: 0 0 46px;
-  height: 46px;
+  flex: 0 0 clamp(48px, 7vh, 62px);
+  height: clamp(48px, 7vh, 62px);
   border-radius: 50%;
   background: #FFFFFF;
   color: var(--card-shadow, #2E86DE);
