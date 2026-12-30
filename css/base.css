@@ -79,9 +79,7 @@ body {
 .game-stage {
   position: relative;
   width: 100%;
-  max-width: 960px;
   height: 100%;
-  margin: 0 auto;
   padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
   display: flex;
   flex-direction: column;
