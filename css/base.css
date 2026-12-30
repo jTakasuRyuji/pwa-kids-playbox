@@ -79,13 +79,23 @@ body {
 .game-stage {
   position: relative;
   width: 100%;
+  max-width: 960px;
   height: 100%;
+  margin: 0 auto;
   padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --hotspot-size: 42px;
+    --hotspot-offset: 8px;
+    --safe-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* 共通フィードバック用アニメーション（iOS等 振動非対応端末での代替手触り） */
