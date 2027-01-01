@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pwa-kids-playbox コンセプト</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#111;color:#fff;overflow:hidden}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:8vw}
+  .slide.active{display:flex}
+  h1{font-size:clamp(28px,6vw,64px);line-height:1.2}
+  h2{font-size:clamp(22px,4vw,44px);color:#f39c12;margin-bottom:3vh}
+  p,li{font-size:clamp(16px,2.4vw,28px);line-height:1.7}
+  ul{padding-left:1.2em}
+  .accent{color:#f39c12}
+  .nav{position:fixed;bottom:20px;right:24px;font-size:14px;color:#888;z-index:10}
+  .progress{position:fixed;bottom:0;left:0;height:4px;background:#f39c12;transition:width .3s}
+  .wire{border:2px solid #f39c12;border-radius:12px;padding:24px;max-width:720px;background:#1a1a1a}
+</style>
+</head>
+<body>
+<section class="slide active"><h1>pwa-kids-playbox</h1><p>3〜4歳向け、全画面PWAミニゲーム集。</p><p class="accent">pwa-kids-playbox</p></section>
+<section class="slide"><h2>課題</h2><ul><li>幼児向けアプリは広告と課金が多い</li><li>誤操作で画面遷移しやすい</li></ul></section>
+<section class="slide"><h2>解き方</h2><ul><li>全画面PWAで誤操作を防ぐ</li><li>シンプルなミニゲーム集</li></ul></section>
+<section class="slide"><h2>中身</h2><ul><li>v0.1、インストール不要</li></ul></section>
+<section class="slide"><h2>コンセプトデザイン</h2>
+<div class="wire"><strong>pwa-kids-playbox</strong><p style="margin-top:12px;color:#888;font-size:16px">CSSワイヤフレーム（実画面のスクリーンショット差し替え可）</p></div></section>
+<section class="slide"><h2>今後のシナジー</h2><ul><li>娘の成長に合わせた拡張</li><li>育児日誌漫画との連携</li></ul></section>
+<div class="nav">← → キー / クリックで進む</div>
+<div class="progress" id="bar"></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';}
+  addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);
+    if(e.key==='ArrowLeft')show(i-1);});
+  addEventListener('click',()=>show(i+1));show(0);
+</script>
+</body>
+</html>
